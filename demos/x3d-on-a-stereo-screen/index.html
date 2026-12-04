@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>An X3D scene on a stereo screen: proposals for X3D 4.1, with measurements</title>
+<style>
+  :root { --ink: #1b1f24; --soft: #57606a; --line: #d0d7de; --card: #f6f8fa; --accent: #0b5cad; --sunk: #2e7d32; --popped: #b3541e; --bg: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #e6edf3; --soft: #9da7b1; --line: #30363d; --card: #161b22; --accent: #6cb6ff; --sunk: #7ee787; --popped: #ffa657; --bg: #0d1117; } }
+  html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+  body { font: 1.15rem/1.55 system-ui, sans-serif; color: var(--ink); background: var(--bg); margin: 0; }
+  nav { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 0.55rem 1.2rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font-size: 0.95rem; z-index: 2; }
+  nav a { color: var(--accent); text-decoration: none; }
+  nav a:hover, nav a:focus { text-decoration: underline; }
+  main { max-width: 68rem; margin: 0 auto; padding: 0 1.2rem 4rem; }
+  section { padding: 2.6rem 0 1.6rem; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 2.3rem; line-height: 1.2; margin: 2.4rem 0 0.6rem; }
+  h2 { font-size: 1.7rem; margin: 0 0 0.8rem; }
+  h3 { font-size: 1.2rem; margin: 0 0 0.4rem; }
+  p { margin: 0.6rem 0; max-width: 54rem; }
+  .lead { font-size: 1.35rem; max-width: 50rem; }
+  .status { color: var(--soft); font-size: 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 0.6rem; padding: 1rem 1.1rem; }
+  .card p { font-size: 1.02rem; }
+  .n { display: inline-block; min-width: 1.7rem; height: 1.7rem; line-height: 1.7rem; text-align: center; border-radius: 50%; background: var(--accent); color: var(--bg); font-weight: 700; margin-right: 0.4rem; font-size: 1rem; }
+  .measured { border-top: 1px solid var(--line); margin-top: 0.7rem; padding-top: 0.6rem; }
+  .tag { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--soft); }
+  figure { margin: 1.2rem 0; }
+  figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 0.5rem; background: #ffffff; }
+  figcaption { color: var(--soft); font-size: 0.98rem; margin-top: 0.4rem; max-width: 54rem; }
+  blockquote { margin: 1rem 0; padding: 0.9rem 1.2rem; border-left: 0.3rem solid var(--accent); background: var(--card); border-radius: 0 0.5rem 0.5rem 0; max-width: 54rem; }
+  blockquote p { margin: 0.55rem 0; }
+  code { background: var(--card); border: 1px solid var(--line); border-radius: 0.3rem; padding: 0.05rem 0.3rem; font-size: 0.95em; }
+  table { border-collapse: collapse; margin: 0.8rem 0; font-size: 1.02rem; }
+  th, td { border: 1px solid var(--line); padding: 0.4rem 0.7rem; text-align: left; vertical-align: top; }
+  th { background: var(--card); }
+  .sunk { color: var(--sunk); font-weight: 600; } .popped { color: var(--popped); font-weight: 600; }
+  ul { max-width: 54rem; } li { margin: 0.35rem 0; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<nav aria-label="Sections">
+  <a href="#case">Use case</a>
+  <a href="#today">X3D 4.0 today</a>
+  <a href="#path">The whole path</a>
+  <a href="#proposals">Six proposals</a>
+  <a href="#picture">In one picture</a>
+  <a href="#text">Starting text</a>
+  <a href="#experiment">Experiment</a>
+  <a href="#evaluation">Evaluation</a>
+  <a href="#second">Second use case</a>
+  <a href="#ask">Questions</a>
+</nav>
+<main>
+
+<h1>An X3D scene on a stereo screen</h1>
+<p class="lead">Proposals for the X3D 4.1 draft, each one built in a browser and measured on a test scene.</p>
+<p class="status">Individual input by Daniel Campos Ramos, offered through the W3C Procedural Memory Knowledge Representation Community Group. It is a proposal for discussion and no group's decision. The reference implementation is Sparky Stereo OS.</p>
+
+<section id="case">
+<h2>The use case</h2>
+<p>A person opens an X3D scene on a 3D television or projector, a glasses-free 3D display, or any monitor with glasses. There is no headset.</p>
+<p>They expect the scene as its author composed it: the main object near the screen, the rest in front of it or behind it, and a comfortable depth on their own screen.</p>
+<p>The same scene, unchanged, still opens on an ordinary 2D monitor.</p>
+</section>
+
+<section id="today">
+<h2>What X3D 4.0 says today</h2>
+<table>
+  <tr><th>Clause</th><th>What it gives</th></tr>
+  <tr><td>23.3.1 X3DViewpointNode</td><td>position, orientation, centerOfRotation, nearDistance, farDistance</td></tr>
+  <tr><td>23.4.6 Viewpoint</td><td>fieldOfView</td></tr>
+  <tr><td>23.4.4 NavigationInfo</td><td>avatarSize</td></tr>
+  <tr><td>23.2.3</td><td>The browser controls the viewer.</td></tr>
+  <tr><td>7.2.4</td><td>Metadata is not interpreted by a browser that does not know it.</td></tr>
+</table>
+<p>Nothing says how two views of one scene are made. Two browsers can draw two different pairs from the same file, and neither is wrong.</p>
+</section>
+
+<section id="path">
+<h2>The whole path, from the scene to the screen</h2>
+<p>An X3D browser is one application among many. It makes two complete views of the scene and hands them over once. The system then shows them in the format of whatever screen is connected.</p>
+<figure>
+  <a href="architecture.png"><img src="architecture.png" alt="Architecture of the reference implementation. Applications hand the compositor two complete eye views, side by side, declared once. The compositor converts them for each output: HDMI 3D for a television or projector, one eye or red-cyan for a regular monitor, a stereo pair for a glasses-free display, a phone in a viewer, a tracked headset. Desktop depth is named against the screen: sunk behind it, the screen plane at zero disparity, popped in front of it."></a>
+  <figcaption>The reference implementation, Sparky Stereo OS (the picture is from its documentation, with the state of each output path on 20 October 2026). For X3D, read the top left box as the X3D browser: it supplies the eye pair, and everything to the right and below belongs to the system. This is why the first proposal keeps every display parameter out of the scene.</figcaption>
+</figure>
+</section>
+
+<section id="proposals">
+<h2>Six proposals</h2>
+<div class="grid">
+
+<div class="card">
+<h3><span class="n">1</span>The scene never describes the display</h3>
+<p>No stereo mode, packing, eye order or eye swap in X3D. The browser makes two complete views, the system shows them in the screen's own format, and a 2D screen shows the scene unchanged.</p>
+<p class="measured"><span class="tag">Measured</span><br>The left view is the page's own picture: 0 of 1,310,720 pixels differ from the same page without stereo.</p>
+</div>
+
+<div class="card">
+<h3><span class="n">2</span>Two parallel views, the frustum shifted</h3>
+<p>Both views keep the Viewpoint's orientation. Each stands half the separation to its side, and each frustum is shifted so both frame the same rectangle at the screen distance. The views are never turned toward each other, because that adds vertical offset between the eyes.</p>
+<p class="measured"><span class="tag">Measured</span><br>In X_ITE and X3DOM, both unmodified: vertical offset between the eyes at most 0.13 px, horizontal offset within 0.46 px of geometry in seven cases.</p>
+</div>
+
+<div class="card">
+<h3><span class="n">3</span>What stands at the screen is found in a fixed order</h3>
+<p>First, with nothing authored, the browser places the screen surface from what the bound Viewpoint shows, so every existing scene works unchanged. Second, the author may say it per Viewpoint: each view has its own screen plane, as a chase camera and a cockpit view have in a game. Third, the person's depth limits bound both.</p>
+<p class="measured"><span class="tag">Measured</span><br>For boxes at 2 to 30 m the browser found the surface at 5.589 m: <span class="popped">+13.5</span>, <span class="popped">+0.5</span>, <span class="sunk">-4.0</span>, <span class="sunk">-6.5</span> px, at worst 0.31 px from geometry. The authored value is described below and not built yet.</p>
+</div>
+
+<div class="card">
+<h3><span class="n">4</span>The distance between the eyes is never in the scene</h3>
+<p>It is the person's, set once for the display in the system. The browser turns it into a camera offset in the scene's units, so the farthest thing shows at the person's sunk limit and the nearest stays inside the popped limit. A molecule and a city fill the same depth on the same screen, with no number from the author. avatarSize keeps its meaning.</p>
+<p class="measured"><span class="tag">Measured</span><br>Every box within 0.40 px of the prediction at two canvas sizes and two limit settings. Changing the limits in the system moves a running scene in 5 seconds, with no reload.</p>
+</div>
+
+<div class="card">
+<h3><span class="n">5</span>fieldOfView keeps its meaning on a screen</h3>
+<p>A screen at a distance is a window, and a headset is a lens. On a screen the two views are the authored view, shifted. Only a head-mounted display replaces the field of view.</p>
+<p class="measured"><span class="tag">Measured</span><br>With the views made from the Viewpoint itself, the left eye is the authored picture: 0 pixels differ.</p>
+</div>
+
+<div class="card">
+<h3><span class="n">6</span>Three words for depth: sunk, screen, popped</h3>
+<p>In prose and in any future field, depth is named by where a thing stands against the screen. "Positive" and "negative" parallax change sign from one field to another, and these three words do not.</p>
+<p class="measured"><span class="tag">In use</span><br>The same words are in the reference desktop, in CSS working group <a href="https://github.com/w3c/csswg-drafts/issues/14906">issue 14906</a>, and in a proposal for SVG.</p>
+</div>
+
+</div>
+</section>
+
+<section id="picture">
+<h2>Proposal 3 in one picture</h2>
+<figure>
+  <a href="screen-distance.svg"><img src="screen-distance.svg" alt="Top view of one test scene with boxes at 2, 5, 12 and 30 metres, drawn three times. With the screen at 1 metre the whole scene is sunk. With the screen at 10 metres the two near boxes are popped and the two far ones sunk. With the screen found by the browser inside the person's limits, the nearest box is popped, the second is almost at the screen and the far ones are sunk."></a>
+  <figcaption>One scene, three choices of what stands at the screen. Offsets are between the two eyes' pictures, in pixels: <span class="popped">popped</span> in front of the screen, <span class="sunk">sunk</span> behind it.</figcaption>
+</figure>
+</section>
+
+<section id="text">
+<h2>A starting text for 23.3.1</h2>
+<p>A draft, written to be rewritten together.</p>
+<blockquote>
+<p>When the display presents two views of the scene, one for each eye, both views shall keep the viewpoint's orientation. Each view is displaced by half the view separation along the viewpoint's local x-axis, and its viewing frustum is shifted so that both views frame the same rectangle at the screen distance. The views shall not be rotated toward each other.</p>
+<p>The screen distance is the distance along the view direction that appears at the display surface: nearer objects appear in front of the display surface (popped), farther objects behind it (sunk). In the absence of other information the browser chooses the screen distance from the content visible from the viewpoint.</p>
+<p>The view separation is chosen by the browser for the display and the person viewing it. It is not a property of the scene. A browser should keep the content visible from the viewpoint within the depth limits set for the display.</p>
+<p>On a display that is not head-mounted, fieldOfView keeps the meaning given in 23.4.6.</p>
+</blockquote>
+</section>
+
+<section id="experiment">
+<h2>The first experiment: one value</h2>
+<p>A <code>MetadataSet</code> named <code>"stereo"</code> on a Viewpoint's metadata field, holding one <code>MetadataFloat</code> named <code>"screenDistance"</code>: metres along the view direction.</p>
+<p>By 7.2.4 a browser that does not know it is unaffected, so no existing scene or browser changes.</p>
+<p>The use-case thread on x3d-public described two values, the second being an interpupillary distance. Proposal 4 removes it: the eye distance is not the scene's to say. This page corrects that post.</p>
+<p>Two candidates for the value were measured with hand-set numbers on the test scene: the distance from the Viewpoint to its centerOfRotation, and a stated value.</p>
+</section>
+
+<section id="evaluation">
+<h2>An evaluation anyone can repeat</h2>
+<p>One scene with boxes at known distances. Each eye's picture is captured. Three checks:</p>
+<ul>
+  <li>The vertical offset between the eyes is zero.</li>
+  <li>The horizontal offset of every box equals what geometry predicts.</li>
+  <li>No box passes the depth limits set for the display.</li>
+</ul>
+<p>The numbers on this page come from each eye's picture as the compositor received it, in X_ITE and X3DOM as published, with no change to either library.</p>
+<ul>
+  <li><a href="https://github.com/Sparky-OS/sparky-stereo-os/blob/main/skills/stereo-two-cameras/references/x3d-in-the-browser.md">The method and the numbers</a></li>
+  <li><a href="https://github.com/danielcamposramos/awesome-stereoscopy/blob/main/docs/stereo-camera-geometry.md">The geometry of two parallel cameras</a></li>
+  <li><a href="https://github.com/danielcamposramos/awesome-stereoscopy/blob/main/docs/vr-to-3d-display-pipeline.md">From a headset's lenses to a screen's window</a></li>
+</ul>
+</section>
+
+<section id="second">
+<h2>A second use case: a scene that shows at once and sharpens</h2>
+<p>A person opens a scene on a slow connection, sees it and moves in it at once, and its photographs take over as they arrive, with no jump and no reload.</p>
+<p>X3D 4.0 has url lists (9.3.2), where the browser uses the first alternative it can load, and the texture nodes (18.4). It has no texture computed from a small description, and no way to say that one texture stands in for another until that one has loaded.</p>
+<div class="grid">
+<div class="card"><h3><span class="n">1</span>One description, written by the specification</h3><p>Never a shader per engine. Proposed: X3D takes the same description that glTF's procedural texture proposal uses (<a href="https://github.com/KhronosGroup/glTF/pull/2381">pull request 2381</a>), so one procedure file serves both formats.</p></div>
+<div class="card"><h3><span class="n">2</span>It attaches to the texture nodes that exist</h3><p>It says what to show until the url has loaded. A browser that does not know it shows the photograph, as today. First experiment: a <code>MetadataSet</code> named <code>"procedure"</code> on an ImageTexture.</p></div>
+<div class="card"><h3><span class="n">3</span>The hand-over uses LoadSensor</h3><p>Compute first, blend when the image has arrived, stop computing. No new event model.</p></div>
+</div>
+<p><a href="../procedural-texture-rendering/">The running demo</a> is a courtyard drawn from 15.5 KB of procedures, with seven photographs (6.26 MB) that blend in as each arrives. At 56 kbit/s it is on screen after about 6 seconds, and the photographs follow over 15 minutes. It is a glTF scene: the behaviour is the point.</p>
+<p>A limit, said plainly: turning existing photographs into procedures mostly does not work today (measured on six pictures). Procedures written by an author do.</p>
+</section>
+
+<section id="ask">
+<h2>Two questions for the group</h2>
+<ul>
+  <li>Would proposals 2 and 4 serve as the starting prose, and the single value of proposal 3 as the first experiment?</li>
+  <li>On which example scenes of the X3D archives should they be judged?</li>
+</ul>
+<h3>What is not done yet</h3>
+<ul>
+  <li>The MetadataSet experiment is described, not built.</li>
+  <li>What fieldOfView becomes under a display session was measured as a fact, with no proposal behind it.</li>
+  <li>The measurements were made on AMD graphics.</li>
+</ul>
+<p class="status">The architecture picture was made with Gemini / NotebookLM at the author's request, with factual corrections made using Codex and OpenAI's image editor on 20 October 2026. This page and its measurements were prepared with AI partners; the author checked them and answers for them. Text under the <a href="https://github.com/w3c-cg/pm-kr/blob/main/LICENSE.md">repository's licence</a>. <a href="../">All demos</a>.</p>
+</section>
+
+</main>
+</body>
+</html>
