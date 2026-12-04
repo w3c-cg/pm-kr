@@ -107,8 +107,8 @@
 
 <div class="card">
 <h3><span class="n">3</span>What stands at the screen is found in a fixed order</h3>
-<p>First, with nothing authored, the browser places the screen surface from what the bound Viewpoint shows, so every existing scene works unchanged. Second, the author may say it per Viewpoint: each view has its own screen plane, as a chase camera and a cockpit view have in a game. Third, the person's depth limits bound both.</p>
-<p class="measured"><span class="tag">Measured</span><br>For boxes at 2 to 30 m the browser found the surface at 5.589 m: <span class="popped">+13.5</span>, <span class="popped">+0.5</span>, <span class="sunk">-4.0</span>, <span class="sunk">-6.5</span> px, at worst 0.31 px from geometry. The authored value is described below and not built yet.</p>
+<p>First, with nothing authored, the browser chooses which depth of the scene appears at the screen surface from what the bound Viewpoint shows, so every existing scene works unchanged. Second, the author may say it per Viewpoint: each view has its own screen plane, as a chase camera and a cockpit view have in a game. Third, the person's depth limits bound both.</p>
+<p class="measured"><span class="tag">Measured</span><br>For boxes 2 to 30 m into the scene the browser chose the scene depth 5.589 m: <span class="popped">+13.5</span>, <span class="popped">+0.5</span>, <span class="sunk">-4.0</span>, <span class="sunk">-6.5</span> px, at worst 0.31 px from geometry. The authored value is described below and not built yet.</p>
 </div>
 
 <div class="card">
@@ -134,9 +134,10 @@
 
 <section id="picture">
 <h2>Proposal 3 in one picture</h2>
+<p>Every distance here is inside the virtual scene, in the scene's own units, counted from the Viewpoint, which is the virtual camera. None of them is the distance between a person and their screen: the person sits wherever they sit. The "screen distance" is the depth of the scene that appears exactly at the surface of the screen, neither in front of it nor behind it.</p>
 <figure>
-  <a href="screen-distance.svg"><img src="screen-distance.svg" alt="Top view of one test scene with boxes at 2, 5, 12 and 30 metres, drawn three times. With the screen at 1 metre the whole scene is sunk. With the screen at 10 metres the two near boxes are popped and the two far ones sunk. With the screen found by the browser inside the person's limits, the nearest box is popped, the second is almost at the screen and the far ones are sunk."></a>
-  <figcaption>One scene, three choices of what stands at the screen. Offsets are between the two eyes' pictures, in pixels: <span class="popped">popped</span> in front of the screen, <span class="sunk">sunk</span> behind it.</figcaption>
+  <a href="screen-distance.svg"><img src="screen-distance.svg" alt="Top view of one test scene with boxes at 2, 5, 12 and 30 metres, drawn three times. All distances are inside the virtual scene, from the Viewpoint. When scene depth 1 metre appears at the screen surface the whole scene is sunk. When scene depth 10 metres appears there the two near boxes are popped and the two far ones sunk. With the depth found by the browser inside the person's limits, the nearest box is popped, the second is almost at the screen and the far ones are sunk."></a>
+  <figcaption>One scene, three choices of which scene depth appears at the screen surface. Offsets are between the two eyes' pictures, in pixels: <span class="popped">popped</span> in front of the screen, <span class="sunk">sunk</span> behind it.</figcaption>
 </figure>
 </section>
 
@@ -145,7 +146,7 @@
 <p>A draft, written to be rewritten together.</p>
 <blockquote>
 <p>When the display presents two views of the scene, one for each eye, both views shall keep the viewpoint's orientation. Each view is displaced by half the view separation along the viewpoint's local x-axis, and its viewing frustum is shifted so that both views frame the same rectangle at the screen distance. The views shall not be rotated toward each other.</p>
-<p>The screen distance is the distance along the view direction that appears at the display surface: nearer objects appear in front of the display surface (popped), farther objects behind it (sunk). In the absence of other information the browser chooses the screen distance from the content visible from the viewpoint.</p>
+<p>The screen distance is the distance from the viewpoint, in the scene's units along the view direction, that appears at the display surface: nearer objects appear in front of the display surface (popped), farther objects behind it (sunk). In the absence of other information the browser chooses the screen distance from the content visible from the viewpoint.</p>
 <p>The view separation is chosen by the browser for the display and the person viewing it. It is not a property of the scene. A browser should keep the content visible from the viewpoint within the depth limits set for the display.</p>
 <p>On a display that is not head-mounted, fieldOfView keeps the meaning given in 23.4.6.</p>
 </blockquote>
@@ -153,7 +154,7 @@
 
 <section id="experiment">
 <h2>The first experiment: one value</h2>
-<p>A <code>MetadataSet</code> named <code>"stereo"</code> on a Viewpoint's metadata field, holding one <code>MetadataFloat</code> named <code>"screenDistance"</code>: metres along the view direction.</p>
+<p>A <code>MetadataSet</code> named <code>"stereo"</code> on a Viewpoint's metadata field, holding one <code>MetadataFloat</code> named <code>"screenDistance"</code>: metres of the scene, from the Viewpoint along the view direction. It is not the distance from the person to the screen, which the scene never knows.</p>
 <p>By 7.2.4 a browser that does not know it is unaffected, so no existing scene or browser changes.</p>
 <p>The use-case thread on x3d-public described two values, the second being an interpupillary distance. Proposal 4 removes it: the eye distance is not the scene's to say. This page corrects that post.</p>
 <p>Two candidates for the value were measured with hand-set numbers on the test scene: the distance from the Viewpoint to its centerOfRotation, and a stated value.</p>
