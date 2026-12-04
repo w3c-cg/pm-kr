@@ -95,13 +95,13 @@
 
 <div class="card">
 <h3><span class="n">1</span>The scene never describes the display</h3>
-<p>No stereo mode, packing, eye order or eye swap in X3D. The browser makes two complete views, the system shows them in the screen's own format, and a 2D screen shows the scene unchanged.</p>
+<p>No stereo mode, packing (how the two eye pictures are laid out in one frame), eye order (which of them comes first) or eye swap in X3D. The browser makes two complete views, the system shows them in the screen's own format, and a 2D screen shows the scene unchanged.</p>
 <p class="measured"><span class="tag">Measured</span><br>The left view is the page's own picture: 0 of 1,310,720 pixels differ from the same page without stereo.</p>
 </div>
 
 <div class="card">
 <h3><span class="n">2</span>Two parallel views, the frustum shifted</h3>
-<p>Both views keep the Viewpoint's orientation. Each stands half the separation to its side, and each frustum is shifted so both frame the same rectangle at the screen distance. The views are never turned toward each other, because that adds vertical offset between the eyes.</p>
+<p>Both views keep the orientation of the Viewpoint (the virtual camera). Each stands half the separation to its side (the apex of its frustum), and each frustum is shifted so both frame the same rectangle at the screen distance. The views are never turned toward each other, because that adds vertical offset between the eyes.</p>
 <p class="measured"><span class="tag">Measured</span><br>In X_ITE and X3DOM, both unmodified: vertical offset between the eyes at most 0.13 px, horizontal offset within 0.46 px of geometry in seven cases.</p>
 </div>
 
@@ -146,7 +146,7 @@
 <h2>A starting text for 23.3.1</h2>
 <p>A draft, written to be rewritten together.</p>
 <blockquote>
-<p>When the display presents two views of the scene, one for each eye, both views shall keep the viewpoint's orientation. Each view is displaced by half the view separation along the viewpoint's local x-axis, and its viewing frustum is shifted so that both views frame the same rectangle at the screen distance. The views shall not be rotated toward each other.</p>
+<p>When the display presents two views of the scene, one for each eye, both views shall keep the orientation of the viewpoint (the virtual camera). Each view (the apex of its viewing frustum) is displaced by half the view separation along the viewpoint's local x-axis, and its viewing frustum is shifted so that both views frame the same rectangle at the screen distance. The views shall not be rotated toward each other.</p>
 <p>The screen distance is the distance from the viewpoint, in the scene's units along the view direction, that appears at the display surface: nearer objects appear in front of the display surface (popped), farther objects behind it (sunk). In the absence of other information the browser chooses the screen distance from the content visible from the viewpoint.</p>
 <p>The view separation is chosen by the browser for the display and the person viewing it. It is not a property of the scene. A browser should keep the content visible from the viewpoint within the depth limits set for the display.</p>
 <p>On a display that is not head-mounted, fieldOfView keeps the meaning given in 23.4.6.</p>
