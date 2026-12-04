@@ -2,12 +2,13 @@
 <rect width="1100" height="650" fill="#ffffff"/>
 <text x="20" y="30" font-size="19" font-weight="bold">Inside the scene: which depth of the scene appears at the screen surface?</text>
 <text x="20" y="54" fill="#444">Top view of the virtual scene. Metres are scene units, counted from the Viewpoint (the virtual camera). Where the person sits does not enter.</text>
+<text x="20" y="75" fill="#0b5cad">Blue bar: the one plane of the scene that lands on the surface of the person's real screen. There, the two eye pictures coincide (offset 0).</text>
 <text x="20" y="102" font-weight="bold">Scene depth 1 m appears at the screen surface (what a display session gave): the whole scene is sunk</text>
 <line x1="70" y1="150" x2="1060" y2="150" stroke="#999" stroke-width="1"/>
 <circle cx="62" cy="141" r="6" fill="#222"/><circle cx="62" cy="159" r="6" fill="#222"/>
 <text x="20" y="184" fill="#444" font-size="13">Viewpoint</text>
 <line x1="120" y1="116" x2="120" y2="184" stroke="#0b5cad" stroke-width="5"/>
-<text x="128" y="128" fill="#0b5cad" font-size="13">at the screen</text>
+<text x="128" y="128" fill="#0b5cad" font-size="13">lands on the real screen (0 px)</text>
 <rect x="276" y="137" width="26" height="26" fill="#2e7d32"/>
 <text x="289" y="184" text-anchor="middle" font-size="13">2 m</text>
 <text x="289" y="202" text-anchor="middle" font-size="13" fill="#2e7d32">-4.0 px</text>
@@ -25,7 +26,7 @@
 <circle cx="62" cy="321" r="6" fill="#222"/><circle cx="62" cy="339" r="6" fill="#222"/>
 <text x="20" y="364" fill="#444" font-size="13">Viewpoint</text>
 <line x1="682" y1="296" x2="682" y2="364" stroke="#0b5cad" stroke-width="5"/>
-<text x="690" y="308" fill="#0b5cad" font-size="13">at the screen</text>
+<text x="690" y="308" fill="#0b5cad" font-size="13">lands on the real screen (0 px)</text>
 <rect x="276" y="317" width="26" height="26" fill="#b3541e"/>
 <text x="289" y="364" text-anchor="middle" font-size="13">2 m</text>
 <text x="289" y="382" text-anchor="middle" font-size="13" fill="#b3541e">+29.6 px</text>
@@ -43,7 +44,7 @@
 <circle cx="62" cy="501" r="6" fill="#222"/><circle cx="62" cy="519" r="6" fill="#222"/>
 <text x="20" y="544" fill="#444" font-size="13">Viewpoint</text>
 <line x1="540" y1="476" x2="540" y2="544" stroke="#0b5cad" stroke-width="5"/>
-<text x="548" y="488" fill="#0b5cad" font-size="13">at the screen</text>
+<text x="548" y="488" fill="#0b5cad" font-size="13">lands on the real screen (0 px)</text>
 <rect x="276" y="497" width="26" height="26" fill="#b3541e"/>
 <text x="289" y="544" text-anchor="middle" font-size="13">2 m</text>
 <text x="289" y="562" text-anchor="middle" font-size="13" fill="#b3541e">+13.5 px</text>
